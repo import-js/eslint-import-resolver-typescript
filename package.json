@@ -124,7 +124,6 @@
     "ignoreAsAssertion": true,
     "ignoreNonNullAssertion": true,
     "ignoreCatch": true,
-    "strict": true,
-    "update": true
+    "strict": true
   }
 }
