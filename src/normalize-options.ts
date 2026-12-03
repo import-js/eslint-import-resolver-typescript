@@ -32,7 +32,8 @@ export function normalizeOptions(
 ): TypeScriptResolverOptions {
   let { project, tsconfig, noWarnOnMultipleProjects } = (options ||= {})
 
-  let { configFile, references }: Partial<TsconfigOptions> = tsconfig ?? {}
+  let { configFile, references }: Partial<TsconfigOptions> =
+    (tsconfig !== 'auto' && tsconfig) || {}
 
   let ensured: boolean | undefined
 

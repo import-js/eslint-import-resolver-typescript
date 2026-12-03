@@ -132,7 +132,7 @@ export const resolve = (
         ...options,
         tsconfig: {
           references: 'auto',
-          ...options.tsconfig,
+          ...(options.tsconfig !== 'auto' && options.tsconfig),
           configFile: tsconfigPath,
         },
       }
@@ -197,7 +197,8 @@ export const resolve = (
       "didn't find",
       source,
       'with',
-      options.tsconfig?.configFile || options.project,
+      (options.tsconfig !== 'auto' && options.tsconfig?.configFile) ||
+        options.project,
     )
   }
 
