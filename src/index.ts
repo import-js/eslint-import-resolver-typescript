@@ -12,16 +12,8 @@ import { isBunBuiltin } from 'is-bun-module'
 import { stableHash } from 'stable-hash-x'
 import { ResolverFactory } from 'unrs-resolver'
 
-import {
-  IMPORT_RESOLVER_NAME,
-  JS_EXT_PATTERN,
-  TSCONFIG_NOT_FOUND_REGEXP,
-} from './constants.js'
-import {
-  mangleScopedPackage,
-  removeQuerystring,
-  sortProjectsByAffinity,
-} from './helpers.js'
+import { IMPORT_RESOLVER_NAME, JS_EXT_PATTERN, TSCONFIG_NOT_FOUND_REGEXP } from './constants.js'
+import { mangleScopedPackage, removeQuerystring, sortProjectsByAffinity } from './helpers.js'
 import { log } from './logger.js'
 import { normalizeOptions } from './normalize-options.js'
 import type { TypeScriptResolverOptions } from './types.js'
@@ -37,11 +29,7 @@ const tsconfigCache = new Map<string, TsConfigJsonResolved>()
 
 const matcherCache = new Map<string, FileMatcher>()
 
-const unrsResolve = (
-  source: string,
-  file: string,
-  resolver: ResolverFactory,
-): ResolvedResult => {
+const unrsResolve = (source: string, file: string, resolver: ResolverFactory): ResolvedResult => {
   const result = resolver.sync(path.dirname(file), source)
   if (result.path) {
     return {
@@ -67,7 +55,6 @@ export const resolve = (
   file: string,
   options?: TypeScriptResolverOptions | null,
   resolver?: ResolverFactory | null,
-  // eslint-disable-next-line sonarjs/cognitive-complexity
 ): ResolvedResult => {
   options ||= {}
 
@@ -93,17 +80,13 @@ export const resolve = (
     resolver = cached
   }
 
-  // eslint-disable-next-line sonarjs/label-position, sonarjs/no-labels
   createResolver: if (!resolver) {
     // must be an array with 2+ items here already ensured by `normalizeOptions`
     const projects = sortProjectsByAffinity(options.project as string[], file)
     for (const tsconfigPath of projects) {
       let tsconfigCached = tsconfigCache.get(tsconfigPath)
       if (!tsconfigCached) {
-        tsconfigCache.set(
-          tsconfigPath,
-          (tsconfigCached = parseTsconfig(tsconfigPath)),
-        )
+        tsconfigCache.set(tsconfigPath, (tsconfigCached = parseTsconfig(tsconfigPath)))
       }
       let matcherCached = matcherCache.get(tsconfigPath)
       if (!matcherCached) {
@@ -179,11 +162,7 @@ export const resolve = (
     !path.isAbsolute(source) &&
     !source.startsWith('.')
   ) {
-    const definitelyTyped = unrsResolve(
-      '@types/' + mangleScopedPackage(source),
-      file,
-      resolver,
-    )
+    const definitelyTyped = unrsResolve('@types/' + mangleScopedPackage(source), file, resolver)
 
     if (definitelyTyped.found) {
       return definitelyTyped
@@ -197,17 +176,14 @@ export const resolve = (
       "didn't find",
       source,
       'with',
-      (options.tsconfig !== 'auto' && options.tsconfig?.configFile) ||
-        options.project,
+      (options.tsconfig !== 'auto' && options.tsconfig?.configFile) || options.project,
     )
   }
 
   return resolved
 }
 
-export const createTypeScriptImportResolver = (
-  options?: TypeScriptResolverOptions | null,
-) => {
+export const createTypeScriptImportResolver = (options?: TypeScriptResolverOptions | null) => {
   let cwd = process.cwd()
   options = normalizeOptions(options, cwd)
   let resolver = options.project ? undefined : new ResolverFactory(options)
@@ -220,9 +196,7 @@ export const createTypeScriptImportResolver = (
         cwd = context.cwd
         options = normalizeOptions(options, cwd)
         if (options.project) {
-          resolver = resolver
-            ? resolver.cloneWithOptions(options)
-            : new ResolverFactory(options)
+          resolver = resolver ? resolver.cloneWithOptions(options) : new ResolverFactory(options)
         }
       }
       return resolve(source, file, options, resolver)

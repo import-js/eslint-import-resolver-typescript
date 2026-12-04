@@ -37,9 +37,7 @@ describe('e2e cases', async () => {
             'yarn',
             [
               'eslint',
-              ...(eslintConfig
-                ? ['-c', eslintConfig]
-                : ['--ignore-pattern', '!.dot']),
+              ...(eslintConfig ? ['-c', eslintConfig] : ['--ignore-pattern', '!.dot']),
               '--ext',
               'cjs,cts,js,jsx,mjs,mts,ts,tsx',
               '--report-unused-disable-directives',

@@ -15,18 +15,10 @@ export const defaultConditionNames = [
 ]
 
 /**
- * `.mts`, `.cts`, `.d.mts`, `.d.cts`, `.mjs`, `.cjs` are not included because
- * `.cjs` and `.mjs` must be used explicitly
+ * `.mts`, `.cts`, `.d.mts`, `.d.cts`, `.mjs`, `.cjs` are not included because `.cjs` and `.mjs`
+ * must be used explicitly
  */
-export const defaultExtensions = [
-  '.ts',
-  '.tsx',
-  '.d.ts',
-  '.js',
-  '.jsx',
-  '.json',
-  '.node',
-]
+export const defaultExtensions = ['.ts', '.tsx', '.d.ts', '.js', '.jsx', '.json', '.node']
 
 export const defaultExtensionAlias = {
   '.js': [

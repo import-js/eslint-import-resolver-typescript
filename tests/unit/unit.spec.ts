@@ -1,11 +1,10 @@
 import path from 'node:path'
 
-import { exec } from 'tinyexec'
-
 import {
   createTypeScriptImportResolver,
   TSCONFIG_NOT_FOUND_REGEXP,
 } from 'eslint-import-resolver-typescript'
+import { exec } from 'tinyexec'
 
 const { dirname } = import.meta
 
@@ -49,12 +48,8 @@ describe('createTypeScriptImportResolver', async () => {
       }
     `)
 
-        expect(
-          resolver.resolve(
-            '@atlaskit/pragmatic-drag-and-drop/combine',
-            testfile,
-          ),
-        ).toMatchInlineSnapshot(`
+        expect(resolver.resolve('@atlaskit/pragmatic-drag-and-drop/combine', testfile))
+          .toMatchInlineSnapshot(`
       {
         "found": true,
         "path": "<ROOT>/tests/unit/pnp/.yarn/cache/@atlaskit-pragmatic-drag-and-drop-npm-1.7.0-2fb827d798-dc5f297086.zip/node_modules/@atlaskit/pragmatic-drag-and-drop/dist/types/entry-point/combine.d.ts",
@@ -94,8 +89,6 @@ describe('createTypeScriptImportResolver', async () => {
 
     const testfile = path.resolve(project, '__test__.js')
 
-    expect(() => resolver.resolve('index.js', testfile)).toThrowError(
-      TSCONFIG_NOT_FOUND_REGEXP,
-    )
+    expect(() => resolver.resolve('index.js', testfile)).toThrowError(TSCONFIG_NOT_FOUND_REGEXP)
   })
 })
