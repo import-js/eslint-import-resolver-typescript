@@ -12,8 +12,6 @@ const { dirname } = import.meta
 const TIMEOUT = 60_000
 
 describe('createTypeScriptImportResolver', async () => {
-  const resolver = createTypeScriptImportResolver()
-
   it(
     'should work with pnp',
     async () => {
@@ -27,34 +25,57 @@ describe('createTypeScriptImportResolver', async () => {
 
       const testfile = path.resolve(pnpDir, '__test__.js')
 
-      expect(resolver.resolve('pnpapi', testfile)).toMatchInlineSnapshot(`
+      // `unrs-resolver` discovers the Yarn PnP manifest from `process.cwd()`
+      // and only enables PnP when told that the process runs under Yarn PnP
+      const cwd = process.cwd()
+      const previousPnpEnv = process.env.UNRS_RESOLVER_YARN_PNP
+      process.env.UNRS_RESOLVER_YARN_PNP = '1'
+      process.chdir(pnpDir)
+
+      try {
+        const resolver = createTypeScriptImportResolver()
+
+        expect(resolver.resolve('pnpapi', testfile)).toMatchInlineSnapshot(`
         {
           "found": true,
           "path": "<ROOT>/tests/unit/pnp/.pnp.cjs",
         }
       `)
 
-      expect(resolver.resolve('lodash.zip', testfile)).toMatchInlineSnapshot(`
+        expect(resolver.resolve('lodash.zip', testfile)).toMatchInlineSnapshot(`
       {
         "found": true,
         "path": "<ROOT>/tests/unit/pnp/.yarn/cache/lodash.zip-npm-4.2.0-5299417ec8-e596da80a6.zip/node_modules/lodash.zip/index.js",
       }
     `)
 
-      expect(
-        resolver.resolve('@atlaskit/pragmatic-drag-and-drop/combine', testfile),
-      ).toMatchInlineSnapshot(`
+        expect(
+          resolver.resolve(
+            '@atlaskit/pragmatic-drag-and-drop/combine',
+            testfile,
+          ),
+        ).toMatchInlineSnapshot(`
       {
         "found": true,
         "path": "<ROOT>/tests/unit/pnp/.yarn/cache/@atlaskit-pragmatic-drag-and-drop-npm-1.7.0-2fb827d798-dc5f297086.zip/node_modules/@atlaskit/pragmatic-drag-and-drop/dist/types/entry-point/combine.d.ts",
       }
     `)
+      } finally {
+        process.chdir(cwd)
+        if (previousPnpEnv === undefined) {
+          delete process.env.UNRS_RESOLVER_YARN_PNP
+        } else {
+          process.env.UNRS_RESOLVER_YARN_PNP = previousPnpEnv
+        }
+      }
     },
     TIMEOUT,
   )
 
   it('should resolve .d.ts with .ts extension', () => {
     const dtsDir = path.resolve(dirname, 'dts')
+
+    const resolver = createTypeScriptImportResolver()
 
     const testfile = path.resolve(dtsDir, '__test__.js')
 

@@ -7,7 +7,8 @@
   },
   "exclude": [
     "lib",
-    "tests/e2e/absoluteAlias",
-    "tests/e2e/withJsExtension/ctsImportee.cts"
+    // each fixture is its own project with its own tsconfig and intentionally
+    // contains imports that are only valid in that fixture setup
+    "tests/e2e"
   ]
 }

@@ -1,9 +1,10 @@
 /**
  * @param {string | string[]} project
+ * @param {{ js?: 'always' | 'never' }} [extensions]
  * @returns {TSESLint.ClassicConfig.Config}
  * @import { TSESLint } from '@typescript-eslint/utils'
  */
-const base = project => ({
+const base = (project, { js = 'never' } = {}) => ({
   extends: [
     'eslint:recommended',
     'plugin:@typescript-eslint/eslint-recommended',
@@ -26,7 +27,7 @@ const base = project => ({
       2,
       'ignorePackages',
       {
-        js: 'never',
+        js,
         jsx: 'never',
         ts: 'never',
         tsx: 'never',
