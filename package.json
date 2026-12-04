@@ -79,9 +79,9 @@
     "unrs-resolver": "^1.13.0"
   },
   "devDependencies": {
-    "@1stg/common-config": "^14.1.0",
-    "@changesets/changelog-github": "^0.5.2",
-    "@changesets/cli": "^2.31.1",
+    "@1stg/common-config": "^17.0.0",
+    "@changesets/changelog-github": "^2.0.0",
+    "@changesets/cli": "^3.0.0",
     "@commitlint/cli": "^21.3.0",
     "@mozilla/glean": "^5.0.10",
     "@pkgr/core": "^0.3.6",
@@ -94,7 +94,7 @@
     "@vitest/eslint-plugin": "^1.6.28",
     "clean-pkg-json": "^2.1.0",
     "dummy.js": "link:dummy.js",
-    "eslint": "^9.39.5",
+    "eslint": "^10.0.0",
     "eslint-import-resolver-typescript": "link:.",
     "eslint-plugin-import-x": "^4.19.0",
     "nano-staged": "^1.0.2",
@@ -110,7 +110,7 @@
     "tsdown": "^0.23.8",
     "tsrs": "^7.1.0-beta.tsrs7",
     "type-coverage": "^2.31.2",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.0",
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
     "yarn-berry-deduplicate": "^8.0.0"
