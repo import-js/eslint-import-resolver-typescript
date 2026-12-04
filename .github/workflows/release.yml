@@ -47,5 +47,3 @@ jobs:
           version-script: yarn run version
           commit-message: 'chore: release eslint-import-resolver-typescript'
           pr-title: 'chore: release eslint-import-resolver-typescript'
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
