@@ -18,10 +18,10 @@ function assertResolve(id, relativePath) {
     found: true,
     path: filePath,
   })
-  assert.deepStrictEqual(
-    resolve(id, file, { ...config, alwaysTryTypes: true }),
-    { found: true, path: filePath },
-  )
+  assert.deepStrictEqual(resolve(id, file, { ...config, alwaysTryTypes: true }), {
+    found: true,
+    path: filePath,
+  })
 }
 
 // import relative

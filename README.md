@@ -118,16 +118,10 @@ export default [
           project: 'packages/*/{ts,js}config.json',
 
           // Use an array
-          project: [
-            'packages/module-a/tsconfig.json',
-            'packages/module-b/jsconfig.json',
-          ],
+          project: ['packages/module-a/tsconfig.json', 'packages/module-b/jsconfig.json'],
 
           // Use an array of glob patterns
-          project: [
-            'packages/*/tsconfig.json',
-            'other-packages/*/jsconfig.json',
-          ],
+          project: ['packages/*/tsconfig.json', 'other-packages/*/jsconfig.json'],
         }),
       ],
     },
@@ -159,16 +153,10 @@ export default [
           project: 'packages/*/{ts,js}config.json',
 
           // Use an array
-          project: [
-            'packages/module-a/tsconfig.json',
-            'packages/module-b/jsconfig.json',
-          ],
+          project: ['packages/module-a/tsconfig.json', 'packages/module-b/jsconfig.json'],
 
           // Use an array of glob patterns
-          project: [
-            'packages/*/tsconfig.json',
-            'other-packages/*/jsconfig.json',
-          ],
+          project: ['packages/*/tsconfig.json', 'other-packages/*/jsconfig.json'],
         },
       },
     },
@@ -208,16 +196,10 @@ Add the following to your `.eslintrc` config:
         "project": "packages/*/{ts,js}config.json",
 
         // Use an array
-        "project": [
-          "packages/module-a/tsconfig.json",
-          "packages/module-b/jsconfig.json",
-        ],
+        "project": ["packages/module-a/tsconfig.json", "packages/module-b/jsconfig.json"],
 
         // Use an array of glob patterns
-        "project": [
-          "packages/*/tsconfig.json",
-          "other-packages/*/jsconfig.json",
-        ],
+        "project": ["packages/*/tsconfig.json", "other-packages/*/jsconfig.json"],
       },
     },
   },

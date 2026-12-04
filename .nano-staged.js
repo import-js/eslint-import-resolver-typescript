@@ -1,7 +1,6 @@
-import base from '@1stg/nano-staged/tsc'
+import { defineConfig } from '@1stg/nano-staged'
 
 export default {
-  ...base,
-  'tests/e2e/absoluteAlias/**/*.ts?(x)': () =>
-    'tsc -p tests/e2e/absoluteAlias --noEmit',
+  ...defineConfig({ tsconfig: 'tsconfig.json' }),
+  'tests/e2e/absoluteAlias/**/*.ts?(x)': () => 'tsc -p tests/e2e/absoluteAlias --noEmit',
 }

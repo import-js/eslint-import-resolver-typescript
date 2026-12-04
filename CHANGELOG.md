@@ -277,9 +277,7 @@
 
   ```js
   // eslint.config.js
-  const {
-    createTypeScriptImportResolver,
-  } = require('eslint-import-resolver-typescript')
+  const { createTypeScriptImportResolver } = require('eslint-import-resolver-typescript')
 
   module.exports = {
     settings: {

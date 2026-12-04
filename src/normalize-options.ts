@@ -25,15 +25,13 @@ export function normalizeOptions(
   options?: TypeScriptResolverOptions | null,
   cwd?: string,
 ): TypeScriptResolverOptions
-// eslint-disable-next-line sonarjs/cognitive-complexity
 export function normalizeOptions(
   options?: TypeScriptResolverOptions | null,
   cwd = process.cwd(),
 ): TypeScriptResolverOptions {
   let { project, tsconfig, noWarnOnMultipleProjects } = (options ||= {})
 
-  let { configFile, references }: Partial<TsconfigOptions> =
-    (tsconfig !== 'auto' && tsconfig) || {}
+  let { configFile, references }: Partial<TsconfigOptions> = (tsconfig !== 'auto' && tsconfig) || {}
 
   let ensured: boolean | undefined
 
@@ -55,9 +53,7 @@ export function normalizeOptions(
       })
     }
     log('resolving projects:', ...project)
-    project = project.flatMap(
-      p => tryFile(DEFAULT_TRY_PATHS, false, toNativePath(p)) || [],
-    )
+    project = project.flatMap(p => tryFile(DEFAULT_TRY_PATHS, false, toNativePath(p)) || [])
     log('resolved projects:', ...project)
     if (project.length === 1) {
       configFile = project[0]
@@ -99,9 +95,7 @@ export function normalizeOptions(
     mainFields: defaultMainFields,
     ...options,
     project,
-    tsconfig: configFile
-      ? { references: references ?? 'auto', configFile: configFile }
-      : undefined,
+    tsconfig: configFile ? { references: references ?? 'auto', configFile } : undefined,
   }
 
   if (configFile) {

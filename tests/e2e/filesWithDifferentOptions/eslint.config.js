@@ -1,6 +1,6 @@
-import { defineConfig, globalIgnores } from 'eslint/config'
 import { defaultExtensions } from 'eslint-import-resolver-typescript'
 import importX, { flatConfigs } from 'eslint-plugin-import-x'
+import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig(
   globalIgnores(['eslint.config.js']),

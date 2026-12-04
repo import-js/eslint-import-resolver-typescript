@@ -1,0 +1,7 @@
+.dsh
+.yarn
+coverage
+dist
+lib
+tests/unit/pnp
+@eaDir
