@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.4.6
+
+### Patch Changes
+
+- [#476](https://github.com/import-js/eslint-import-resolver-typescript/pull/476) [`e9d2ddd`](https://github.com/import-js/eslint-import-resolver-typescript/commit/e9d2dddee9a3dfa925b8ddc8cb2b2a933311a114) Thanks [@renovate](https://github.com/apps/renovate)! - fix: support `tsconfig: 'auto'` from `unrs-resolver` v1.13
+
+  Also bumps `unrs-resolver` to v1.13, which resolves Yarn PnP from
+  `process.cwd()`: nested PnP projects are no longer resolved when the process
+  runs outside them, launch ESLint via `yarn` or with `--require .pnp.cjs`.
+
 ## 4.4.5
 
 ### Patch Changes
