@@ -1,6 +1,9 @@
 const assert = require('node:assert')
 const path = require('node:path')
 
+// the package root resolves to its declaration file, which has no runtime
+// extension to carry
+// eslint-disable-next-line import-x/extensions
 const { resolve } = require('../../..')
 
 const config = {
