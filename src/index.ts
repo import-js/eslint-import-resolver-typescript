@@ -30,7 +30,7 @@ const tsconfigCache = new Map<string, TsConfigJsonResolved>()
 const matcherCache = new Map<string, FileMatcher>()
 
 const unrsResolve = (source: string, file: string, resolver: ResolverFactory): ResolvedResult => {
-  const result = resolver.sync(path.dirname(file), source)
+  const result = resolver.resolveFileSync(path.resolve(file), source)
   if (result.path) {
     return {
       found: true,
